@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { routes as routeMetadata } from "./routes.mjs";
+import { legacyRoutes, routes as routeMetadata } from "./routes.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const qaUrl = new URL(process.env.QA_URL || "http://127.0.0.1:4173");
@@ -66,6 +66,13 @@ const routeResults = await Promise.all(routes.map(async (route) => {
 }));
 const failedRoutes = routeResults.filter((item) => !item.ok);
 if (failedRoutes.length) throw new Error(`Route checks failed: ${JSON.stringify(failedRoutes)}`);
+for (const [from, to] of Object.entries(legacyRoutes)) {
+  const response = await fetch(urlForRoute(from), { redirect: "manual" });
+  const destination = new URL(response.headers.get("location") || "/", response.url);
+  if (response.status !== 301 || destination.pathname !== expectedPathForRoute(to)) {
+    throw new Error(`Legacy project route ${from} did not permanently redirect to ${to}.`);
+  }
+}
 
 const userDataDir = await mkdtemp(resolve(tmpdir(), "am-edge-"));
 const artifacts = resolve(root, "qa-artifacts");
@@ -309,13 +316,50 @@ try {
   await navigate("/work/paytrack/", 390, 844);
   const project = await evaluate(`({ title: document.title, heading: document.querySelector("h1")?.textContent.trim(), overflow: document.documentElement.scrollWidth > innerWidth, highlights: document.querySelectorAll(".project-highlight").length, imageFailures: [...document.images].filter(image => image.complete && image.naturalWidth === 0).length, demoHref: [...document.querySelectorAll("a")].find(anchor => anchor.textContent.includes("Open Live Demo"))?.href, accessHref: [...document.querySelectorAll("a")].find(anchor => anchor.textContent.includes("Download / Access"))?.href })`);
   if (project.heading !== "PayTrack" || project.highlights < 3 || project.overflow || project.imageFailures || project.demoHref !== "https://paytrack.paytrack-apurv.workers.dev/" || !project.accessHref?.endsWith("/downloads/paytrack/")) throw new Error(`PayTrack project route failed QA: ${JSON.stringify(project)}`);
-  await navigate("/work/onsite-teams-replica/", 390, 844);
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    if (await evaluate(`document.querySelector(".project-detail-visual img")?.naturalWidth > 0`)) break;
-    await delay(100);
+  const portfolioChecks = [
+    ["/work/custom-inventory-system/", "Custom Inventory System", "/custom-inventory-workflow.svg", "Workflow illustration"],
+    ["/work/buildestimate-ai/", "BuildEstimate AI", "/buildestimate-workspace.webp", "Prototype screen · sample data"]
+  ];
+  for (const [route, heading, asset, label] of portfolioChecks) {
+    await navigate(route, 390, 844);
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (await evaluate(`document.querySelector(".project-detail-visual img")?.naturalWidth > 0`)) break;
+      await delay(100);
+    }
+    const projectMedia = await evaluate(`(() => {
+      const preview = document.querySelector(".project-detail-visual img");
+      return { heading: document.querySelector("h1")?.textContent.trim(), source: preview?.src, loaded: preview?.naturalWidth > 0, label: document.querySelector(".project-art-image span")?.textContent.trim(), overflow: document.documentElement.scrollWidth > innerWidth };
+    })()`);
+    if (projectMedia.heading !== heading || !projectMedia.source?.endsWith(asset) || !projectMedia.loaded || projectMedia.label !== label || projectMedia.overflow) {
+      throw new Error(`Project media failed on ${route}: ${JSON.stringify(projectMedia)}`);
+    }
   }
-  const onsite = await evaluate(`({ heading: document.querySelector("h1")?.textContent.trim(), imageLoaded: document.querySelector(".project-detail-visual img")?.naturalWidth > 0, disclaimer: document.querySelector(".project-note")?.textContent.trim(), overflow: document.documentElement.scrollWidth > innerWidth })`);
-  if (onsite.heading !== "Custom Inventory System" || !onsite.imageLoaded || !onsite.disclaimer?.includes("administrator approval") || onsite.overflow) throw new Error(`Custom inventory project route failed QA: ${JSON.stringify(onsite)}`);
+
+  for (const [route, needsReview] of [
+    ["/legal/privacy-policy/", false],
+    ["/legal/cookie-policy/", false],
+    ["/legal/terms-and-conditions/", true],
+    ["/legal/refund-cancellation-policy/", true]
+  ]) {
+    await navigate(route, 390, 844);
+    const policy = await evaluate(`(() => {
+      const article = document.querySelector(".legal-layout article");
+      return { sections: article?.querySelectorAll(".legal-section").length, needsReview: Boolean(article?.querySelector(".draft-banner")), mailto: article?.querySelector('a[href^="mailto:"]')?.href, overflow: document.documentElement.scrollWidth > innerWidth };
+    })()`);
+    if (!policy.sections || policy.needsReview !== needsReview || !policy.mailto || policy.overflow) {
+      throw new Error(`Policy failed on ${route}: ${JSON.stringify(policy)}`);
+    }
+    if (route === "/legal/cookie-policy/") {
+      const opened = await evaluate(`(() => {
+        document.querySelector(".legal-actions [data-cookie-settings]")?.click();
+        const panel = document.querySelector("[data-cookie-consent]");
+        const open = panel?.hidden === false;
+        panel?.querySelector("[data-consent-reject]")?.click();
+        return open;
+      })()`);
+      if (!opened) throw new Error("The Cookie Policy settings button did not open the consent controls.");
+    }
+  }
 
   await navigate("/downloads/paytrack/", 390, 844);
   const access = await evaluate(`(async () => {

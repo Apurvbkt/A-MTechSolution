@@ -259,6 +259,7 @@ export const projects = [
     visual: "attendance",
     visualCode: "ATT",
     visualLine: "Present / OT / Settlement",
+    outcome: "The application brings site-scoped labour records, attendance, overtime, advances, and settlement history into a single workflow. Supervisors can check the recorded entries and settlement history in the same system.",
     note: "Project details are based on the active Costarica LabourTrack source and handoff documentation. No client performance statistics are claimed."
   },
   {
@@ -284,35 +285,39 @@ export const projects = [
     name: "BuildEstimate AI",
     category: "Construction / Estimation",
     status: "Interactive prototype",
-    short: "A construction estimating workspace for material budgets, supplier quotations, and rate comparison.",
+    short: "An interactive construction estimating prototype for material budgets and supplier rate comparisons.",
     problem: "Early construction estimates and supplier prices are often spread across documents, manual calculations, and one-off comparisons that are difficult to review or reuse.",
-    solution: "The prototype combines project setup, editable material estimates, contingency, CSV and print exports, quotation upload and review, a supplier price book, and a project-aware assistant interface.",
-    highlights: ["Editable material estimates", "Quotation extraction review", "Supplier price comparison", "Project-aware assistant UI"],
+    solution: "The browser prototype turns project area, material quantities, rates, and contingency into an editable estimate with CSV and print exports. It also demonstrates supplier rate comparison, a simulated quotation-review workflow, and a rules-based assistant.",
+    highlights: ["Editable material quantities and rates", "Contingency, CSV export and print views", "Supplier price comparison with sample rates", "Simulated quotation review and assistant"],
     technologies: ["HTML", "CSS", "JavaScript"],
     demoStatus: "Guided prototype demo",
     downloadSummary: "The interactive prototype is shared for evaluation after the intended use and project context are reviewed.",
     visual: "estimate",
     visualCode: "EST",
     visualLine: "Area / Quantity / Rate",
-    note: "This is an interactive planning prototype. Estimate assumptions must be reviewed by qualified project professionals before real construction use."
+    media: "/projects/buildestimate-workspace.webp",
+    mediaAlt: "BuildEstimate AI prototype dashboard with a sample construction project and estimate",
+    mediaLabel: "Prototype screen · sample data",
+    outcome: "The prototype lets an estimator adjust a material budget in the browser and export it for review. The screenshot uses sample data, including example prices and savings.",
+    note: "This is a planning prototype. Quotation extraction is simulated and the assistant uses predefined rules. Have quantities, rates, and assumptions checked by qualified project professionals before construction use."
   },
   {
-    slug: "onsite-teams-replica",
+    slug: "custom-inventory-system",
     name: "Custom Inventory System",
-    category: "Construction operations / ERP",
+    category: "Construction / Materials management",
     status: "Full-stack prototype",
-    short: "An independent full-stack product study covering company and project operations for construction teams.",
-    problem: "The project explored how a large construction operations product coordinates company dashboards, projects, finance, payroll, CRM, reporting, and field-level workspaces without losing navigational clarity.",
-    solution: "The replica maps those workflows into a responsive interface backed by an Express API, role checks, Prisma data access, audit logging, protected uploads, and company-scoped operational records.",
-    highlights: ["Company and project workspaces", "Finance, payroll and CRM flows", "Role-aware REST API", "Audit logs and protected uploads"],
+    short: "A full-stack prototype for organising construction materials by project, with quantities, rates, and reorder levels.",
+    problem: "When several construction projects track materials separately, teams need to see which records belong to each project and which items need reviewing.",
+    solution: "The prototype ties material records to project workspaces. Each record can hold a unit, quantity, rate, and reorder level. Company scope and role checks govern access through the backend, alongside audit logging.",
+    highlights: ["Project-scoped material records", "Quantity, unit, rate, and reorder-level fields", "Company-scoped access and role checks", "Audit logging"],
     technologies: ["JavaScript", "Express", "Prisma", "SQLite"],
     demoStatus: "Private local demo",
     downloadSummary: "The full-stack study is not distributed publicly. Demo or source access requires administrator approval.",
-    visual: "onsite",
-    visualCode: "ON",
-    visualLine: "Projects / Finance / Field",
-    media: "/projects/onsite-replica-login-1090.webp",
-    note: "Independent full-stack prototype built for product study and implementation practice. Public demo and source access require administrator approval."
+    visual: "inventory",
+    media: "/projects/custom-inventory-workflow.svg",
+    mediaAlt: "Illustration of the inventory workflow: choose a project, record material details, and review quantities against reorder levels",
+    mediaLabel: "Workflow illustration",
+    note: "This is a development prototype. The illustration explains the workflow. Demo and source access require administrator approval."
   },
   {
     slug: "inventory-management-system",
@@ -345,90 +350,73 @@ export const productCategories = [
 export const legalPages = {
   "terms-and-conditions": {
     title: "Terms & Conditions",
-    intro: "A working draft for the use of this website and future service engagements. Project-specific terms must be set out in a signed proposal or agreement.",
+    description: "Website use, project enquiries, and how custom software engagements are agreed with A&M Tech Solutions.",
+    intro: "These terms cover the A&M Tech Solutions marketing website and explain how we agree the scope of custom software and website projects.",
+    reviewNotice: "Website terms are pending legal review. For an active project, refer to your signed agreement.",
     sections: [
-      ["1. Status of this draft", "These terms are a publication-ready structure, not confirmed legal advice. Company registration details, governing law, addresses, payment rules, and acceptance procedures must be reviewed and completed before publication."],
-      ["2. Website use and eligibility", "Use the website lawfully and do not attempt to disrupt, probe, scrape abusively, or gain unauthorised access to any system. If a future service requires an account, additional eligibility and account terms may apply."],
-      ["3. Enquiries, proposals, and scope", "An enquiry does not create a client relationship. Services, deliverables, responsibilities, timelines, assumptions, acceptance criteria, fees, taxes, and change control are binding only when recorded in an agreed project document."],
-      ["4. User and client responsibilities", "Clients may be required to provide accurate requirements, content, approvals, access, licences, and feedback on time. Delays or incorrect information can affect delivery and cost."],
-      ["5. Intellectual property", "Ownership and licensing of deliverables, pre-existing materials, open-source software, tools, and third-party assets must be defined in the applicable agreement. Website content may not be copied or misrepresented without permission."],
-      ["6. Third-party services", "Projects and this website may rely on hosting, domains, analytics, payment, email, identity, or other providers. Their own terms, availability, pricing, and data practices may apply."],
-      ["7. Payments and taxes", "Payment schedules, accepted methods, late-payment terms, currency, and applicable taxes must be confirmed in the relevant agreement. No unstated refund or payment commitment is made by this draft."],
-      ["8. Availability and warranties", "The public website is provided on an as-available basis. Service warranties, defect periods, support coverage, and service levels apply only where expressly agreed."],
-      ["9. Liability", "Any exclusions, caps, and exceptions must be reviewed for the confirmed jurisdiction and included in the final legal terms. Nothing in this draft is intended to exclude liability that cannot lawfully be excluded."],
-      ["10. Termination and disputes", "Project termination rights, fees due, handover obligations, governing law, venue, and dispute procedure must be confirmed in the signed agreement and final published terms."],
-      ["11. Contact", "Insert the verified legal entity name, registered contact details, and legal notice email before publication."]
+      ["1. Using this website", "Use the site lawfully and respect access controls. Project previews describe the scope and status stated on their pages. Demo accounts and software downloads may require approval."],
+      ["2. Enquiries and project scope", "An enquiry starts a conversation. The applicable project agreement sets the deliverables, timeline, acceptance criteria, fees, taxes, responsibilities, and how changes are handled."],
+      ["3. Ownership and third-party services", "The project agreement sets ownership and licensing for deliverables and existing materials. Third-party platforms, fonts, or software may carry their own licences, fees, and terms."],
+      ["4. Support and project disputes", "Use your project agreement to check support coverage, service commitments, cancellation, handover, liability and dispute terms. Any rights that apply under law remain available."],
+      ["5. Contact", `For website or project questions, email <a href="mailto:${company.contactEmail}">${company.contactEmail}</a>.`]
     ]
   },
   "privacy-policy": {
     title: "Privacy Policy",
-    intro: "This draft reflects the current marketing website, including consent-based Google Analytics and Formspree enquiry delivery. It does not create user accounts, accept payments, or use advertising cookies. Legal entity, jurisdiction, retention, and effective-date details still require confirmation before final publication.",
+    description: "How A&M Tech Solutions handles enquiries, website hosting data, and optional analytics on amteches.in.",
+    intro: "This policy explains what A&M Tech Solutions collects on amteches.in, how we use it, and how to contact us about your information.",
     sections: [
-      ["1. Controller details", "Insert the verified legal entity, business address, jurisdiction, and privacy contact before publication."],
-      ["2. Information submitted by you", "The project enquiry form may collect name, business email, company, service interest, budget range, project description, and contact preference. Software access requests may additionally collect a phone number, requested product, access type, consent, and an optional message. Submitted forms are delivered through the configured Formspree endpoint to the verified administrator email."],
-      ["3. Technical and analytics information", "Netlify may process IP address, browser, request, and security log information to deliver the site. If you accept analytics, Google Analytics may receive page views, referral source, approximate location, device and browser information, and interactions such as CTA, contact, and successful form events. Form field values are not intentionally sent to analytics."],
-      ["4. Purposes and legal basis", "Enquiry information should be used to respond to requested business communications, assess potential work, prevent abuse, and maintain necessary records. The applicable legal bases depend on the confirmed jurisdiction and operations."],
-      ["5. Sharing and processors", "Current providers include Netlify for hosting, Formspree for form delivery, and Google Analytics for optional measurement after consent. Information should otherwise only be shared with necessary service providers and authorised personnel."],
-      ["6. International transfers", "Document any cross-border processing safeguards used by actual providers. Do not publish a generic transfer claim without confirming the data path."],
-      ["7. Retention", "Define enquiry, client, security log, and account retention periods according to operational and legal needs. Keep personal information only as long as necessary."],
-      ["8. Your rights", "Depending on location, individuals may have rights to access, correct, delete, restrict, object, or request portability of personal information and to complain to an authority."],
-      ["9. Security", "Use access controls, encrypted transport, provider safeguards, input validation, and limited data collection. No system can promise absolute security."],
-      ["10. Changes and contact", "Add a verified effective date, explain material updates, and provide the confirmed privacy contact before publication."]
+      ["1. Who handles your information", `A&amp;M Tech Solutions operates this website from ${company.city}, ${company.region}, ${company.country}. For privacy questions or requests, email <a href="mailto:${company.contactEmail}">${company.contactEmail}</a>.`],
+      ["2. What the forms collect", "Project enquiries ask for your name, business email, requested service and project description, with optional company, budget and contact preferences. Software access requests ask for your name, phone, email, requested product and access type, with optional company and message. Please leave passwords, financial details and other sensitive information out of your message."],
+      ["3. How we use submissions", "We use the details you provide to reply, understand your requirements, or arrange requested product access. Our form provider also helps screen for spam and deliver messages. This website does not take payments or create software accounts through either form."],
+      ["4. Hosting and analytics", "Netlify hosts the site and may process technical request data, such as IP address and device or browser details, to deliver and protect it. If you accept optional analytics, Google Analytics can measure visits, approximate location, device information and interactions such as contact clicks and successful submissions. We do not include form field values in the analytics events we send."],
+      ["5. Service providers and external links", '<a href="https://formspree.io/legal/privacy-policy/">Formspree</a> processes submissions for delivery. <a href="https://www.microsoft.com/en-us/privacy/privacystatement/">Microsoft Outlook</a> handles our business email. <a href="https://www.netlify.com/privacy/">Netlify</a> handles hosting, and Google Analytics runs after opt-in. These providers may process information outside your country. When you follow links to another service, such as WhatsApp, LinkedIn or a product login, that service handles your visit under its own privacy terms.'],
+      ["6. How long information is kept", "Enquiries and access requests are kept while we handle them and as needed for follow-up, project records, security, or legal obligations. Provider records may be retained separately according to the applicable settings and requirements. Contact us if you need details about a specific submission."],
+      ["7. Your privacy choices", `Contact <a href="mailto:${company.contactEmail}">${company.contactEmail}</a> to ask about your information or request access, correction or deletion, subject to applicable requirements. You can decline or withdraw optional analytics using Cookie settings in the footer.`]
     ]
   },
   "free-trial-terms": {
     title: "Free Trial Terms",
-    intro: "A future-facing draft only. A&M Tech Solutions does not currently advertise an active public product trial on this website.",
+    label: "Trial availability",
+    description: "Current trial availability and how to request a guided software demo.",
+    intro: "Public free trial signup is currently unavailable on this website. You can request a guided demo for listed projects.",
     sections: [
-      ["1. Availability", "Trials may be offered only for specifically identified products, plans, regions, and eligible users. Displayed eligibility, duration, included features, and expiry behavior must match the implemented product."],
-      ["2. Eligibility", "A future product may limit one trial per person, organisation, account, or payment method and may exclude previous subscribers or abuse. Exact rules must be disclosed at sign-up."],
-      ["3. Start and expiry", "The trial should start and expire according to server-recorded times. A browser countdown is informational only and must never control entitlement."],
-      ["4. Payment and renewal", "Whether payment details are required, the post-trial price, billing period, taxes, renewal date, and cancellation deadline must be shown clearly before consent. No payment method should be collected unless the implemented flow requires it."],
-      ["5. Use and limits", "Acceptable-use, account-security, data, support, and fair-use limits for the actual product must be incorporated or linked during sign-up."],
-      ["6. Cancellation and data", "Explain how to cancel before renewal, what access remains, and how trial data is exported or deleted. These statements must match the implemented product."],
-      ["7. Changes and termination", "Trial changes, suspension, abuse handling, and termination rights must be lawful, clear, and specific to the available offer."],
-      ["8. Confirmation required", "Complete the product name, trial length, eligibility, billing provider, pricing, renewal, jurisdiction, and contact details before any trial goes live."]
+      ["1. Guided access", "Our team reviews demo requests before sharing access. Submitting a request does not start a trial, open an account, or trigger a charge."],
+      ["2. Future trials", "If a public trial is offered, its eligibility, duration, features, expiry, and any billing or renewal conditions will be shown for that product before signup."]
     ]
   },
   "refund-cancellation-policy": {
     title: "Refund & Cancellation Policy",
-    intro: "This draft separates custom project work from future software subscriptions. Actual commitments must be confirmed in signed agreements and product checkout terms.",
+    description: "How to raise a refund or cancellation request for an A&M Tech Solutions project.",
+    intro: "For custom projects, cancellation and refund terms depend on your agreement and applicable law. Contact us with your project details to discuss a request.",
+    reviewNotice: "General refund and cancellation terms are pending legal review. Refer to your signed agreement for project-specific terms.",
     sections: [
-      ["1. Custom services", "Deposits, milestone payments, cancellation fees, completed work, committed third-party costs, and handover obligations must be defined in each project agreement. This page does not promise refunds for bespoke work."],
-      ["2. Change or cancellation by a client", "A client should give written notice through the agreed channel. Charges may apply for completed work, reserved capacity, and non-cancellable costs, subject to the signed agreement and applicable law."],
-      ["3. Cancellation by the provider", "Any right to suspend or end work, together with notice, payment, and handover consequences, must be stated in the relevant agreement."],
-      ["4. Future subscriptions", "Product cancellation timing, access through the billing period, renewal prevention, data export, and deletion must match the implemented billing system and checkout disclosure."],
-      ["5. Refund eligibility", "If a product offers refunds, state the exact window, exclusions, request method, processing time, and treatment of taxes and usage. Do not publish an unconditional commitment unless approved."],
-      ["6. Statutory rights", "Nothing in the final policy should remove mandatory consumer or other rights that apply in the confirmed jurisdiction."],
-      ["7. Contact and review", "Insert the verified billing contact, entity details, jurisdiction, and approved policy rules before publication."]
+      ["1. Custom projects", "Check your agreement for deposits, milestone payments, notice periods, completed work, third-party costs, and handover arrangements."],
+      ["2. Request a change, cancellation, or refund", `Use the contact channel in your agreement or email <a href="mailto:${company.contactEmail}">${company.contactEmail}</a>. Include the project or invoice reference and the change you are requesting. Please do not send bank or card credentials.`],
+      ["3. Website enquiries", "The marketing site does not charge for sending an enquiry or an access request. Any rights you have under applicable law remain available."]
     ]
   },
   "saas-subscription-terms": {
     title: "SaaS Subscription Terms",
-    intro: "A modular legal draft for future hosted software. No current product, price, uptime commitment, or subscription is represented by this page.",
+    label: "Subscription availability",
+    description: "Current subscription availability for A&M Tech Solutions software.",
+    intro: "This website currently has no self-serve subscription checkout or recurring billing.",
     sections: [
-      ["1. Product and account", "Identify the product, contracting entity, eligible account holder, authorised users, account security duties, and applicable order or plan."],
-      ["2. Subscription licence", "Define the limited, non-exclusive right to use the service during the paid term, including plan, user, usage, territorial, and fair-use limits."],
-      ["3. Fees, taxes, and renewal", "Show price, currency, billing frequency, taxes, renewal mechanism, price-change notice, and payment-failure consequences before purchase."],
-      ["4. Trials and promotions", "State eligibility, duration, included access, expiry, conversion, and cancellation in terms consistent with the actual server-side entitlement and billing flow."],
-      ["5. Customer data", "Define ownership, permitted processing, instructions, export, deletion, retention, backups, and any data-processing agreement relevant to the actual product."],
-      ["6. Acceptable use", "Prohibit unlawful, abusive, infringing, harmful, unauthorised, or security-disrupting activity and define proportionate enforcement."],
-      ["7. Availability and support", "State only verified availability targets, planned maintenance, exclusions, support channels, and service credits. Do not imply a service level that is not operationally supported."],
-      ["8. Security and third parties", "Describe the actual shared-responsibility model, provider dependencies, and material security practices without promising absolute protection."],
-      ["9. Intellectual property", "Clarify service ownership, customer materials, feedback, third-party components, and the licence needed to operate the service."],
-      ["10. Suspension, termination, and liability", "Confirm triggers, notice, cure, post-termination access, liability caps, exclusions, governing law, and dispute process with legal review."]
+      ["1. Existing software access", "If you have an agreement for a specific product or hosted service, refer to that agreement for access, support and payment terms."],
+      ["2. Future plans", "If public subscriptions become available, product-specific terms will describe pricing, renewal, cancellation, usage limits and data handling before purchase."]
     ]
   },
   "cookie-policy": {
     title: "Cookie Policy",
-    intro: "This website uses local storage to remember your analytics choice. Google Analytics is loaded only after you accept optional analytics. The site does not intentionally use advertising cookies.",
+    description: "How amteches.in remembers your preferences and uses Google Analytics with your permission.",
+    intro: "Your browser remembers your analytics choice. Google Analytics loads only after you accept optional measurement.",
     sections: [
       ["1. What cookies are", "Cookies and similar storage allow a website to remember information or support functions across requests or visits."],
       ["2. Essential preference storage", "The key am-analytics-consent-v1 is stored in your browser to remember whether you accepted or declined analytics. It contains only that choice and is not used for advertising."],
-      ["3. Optional analytics", "After acceptance, Google Analytics uses measurement ID G-XR1LG3SVB8 to measure visits, pages, referral sources, device categories, approximate geography, CTA and contact clicks, and successful enquiry events. Form field values are not intentionally included in analytics events."],
+      ["3. Optional analytics", 'With your permission, Google Analytics may set measurement cookies such as <code>_ga</code> and <code>_ga_*</code>. It helps us understand visits, referral sources, devices, approximate region and actions such as clicks and successful enquiries. Our website sends no form field values in its analytics events. Advertising features are disabled in our Google tag configuration.'],
       ["4. Consent", "Google Analytics is not loaded before acceptance. Rejecting optional analytics is available alongside acceptance, and the choice can be reopened through Cookie settings in the footer."],
       ["5. Managing or withdrawing consent", "Use Cookie settings in the footer to change your choice. Withdrawing consent disables further analytics collection for the browser and attempts to remove accessible Google Analytics cookies. Browser controls can also inspect or remove stored data."],
-      ["6. Providers and future changes", "Netlify may use technologies required to deliver and secure the site. Any future advertising, embedded media, chat, payment, or account technology must be assessed and documented before activation. Verified legal contact and effective-date details still require confirmation."]
+      ["6. Questions about your preferences", `Email <a href="mailto:${company.contactEmail}">${company.contactEmail}</a> if you have a question about analytics or browser storage. See <a href="https://policies.google.com/technologies/partner-sites">how Google handles information from sites that use its services</a>.`]
     ]
   }
 };

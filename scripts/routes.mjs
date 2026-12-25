@@ -1,4 +1,9 @@
-import { company } from "../src/content.js";
+import { company, legalPages } from "../src/content.js";
+
+export const legacyRoutes = {
+  "/work/onsite-teams-replica/": "/work/custom-inventory-system/",
+  "/downloads/onsite-teams-replica/": "/downloads/custom-inventory-system/"
+};
 
 export const routes = [
   ["/", "Websites, Apps & Custom Software in Jamshedpur | A&M Tech Solutions", "A&M Tech Solutions builds business websites, web apps, CRM, ERP, inventory systems, and custom software for businesses in Jamshedpur, Jharkhand, across India and worldwide."],
@@ -15,15 +20,15 @@ export const routes = [
   ["/work/", "Work — A&M Tech Solutions", "A&M Tech Solutions projects across payments, attendance, construction, inventory, and business operations."],
   ["/work/costarica-labourtrack/", "Costarica LabourTrack — A&M Tech Solutions", "A role-aware labour attendance and settlement system designed for practical construction-site operations."],
   ["/work/paytrack/", "PayTrack — A&M Tech Solutions", "A responsive payment and due-date manager built for iPhone, Android, and desktop workflows."],
-  ["/work/buildestimate-ai/", "BuildEstimate AI — A&M Tech Solutions", "A construction estimating workspace for material budgets, supplier quotations, and rate comparison."],
-  ["/work/onsite-teams-replica/", "Custom Inventory System — A&M Tech Solutions", "An independent full-stack product study covering company and project operations for construction teams."],
+  ["/work/buildestimate-ai/", "BuildEstimate AI — A&M Tech Solutions", "An interactive construction estimating prototype for material budgets and supplier rate comparisons."],
+  ["/work/custom-inventory-system/", "Custom Inventory System — A&M Tech Solutions", "A full-stack prototype for organising construction materials by project, with quantities, rates, and reorder levels."],
   ["/work/inventory-management-system/", "Inventory Management System — A&M Tech Solutions", "An inventory-focused A&M project whose public scope and approved media are being prepared."],
   ["/work/project-template/", "Project Case Study Template — A&M Tech Solutions", "The project detail template for future verified case studies."],
   ["/downloads/", "Software Access — A&M Tech Solutions", "Request approved demo, installation, or download access for A&M Tech Solutions software projects."],
   ["/downloads/costarica-labourtrack/", "Costarica LabourTrack Access — A&M Tech Solutions", "Request administrator-approved demo or installation access for Costarica LabourTrack."],
   ["/downloads/paytrack/", "PayTrack Access — A&M Tech Solutions", "Explore the PayTrack demo or request administrator-approved Android release access."],
   ["/downloads/buildestimate-ai/", "BuildEstimate AI Access — A&M Tech Solutions", "Request administrator-approved demo or evaluation access for BuildEstimate AI."],
-  ["/downloads/onsite-teams-replica/", "Custom Inventory System Access — A&M Tech Solutions", "Request administrator-approved guided demo access for the Custom Inventory System product study."],
+  ["/downloads/custom-inventory-system/", "Custom Inventory System Access — A&M Tech Solutions", "Request administrator-approved guided demo access for the Custom Inventory System prototype."],
   ["/downloads/inventory-management-system/", "Inventory Management System Access — A&M Tech Solutions", "Register interest in the Inventory Management System while public release details are verified."],
   ["/products/", "Products — A&M Tech Solutions", "Current product concepts and future software categories from A&M Tech Solutions."],
   ["/products/operations-hub/", "Operations Hub — A&M Tech Solutions", "A coming-soon operations workspace concept. No public release or trial is currently available."],
@@ -33,10 +38,7 @@ export const routes = [
   ["/insights/ai-automation-readiness-small-business/", "Is your business ready for AI automation or an AI agent? — A&M Tech Solutions", "A practical readiness checklist for businesses considering AI automation, AI agents, and workflow integration without the hype."],
   ["/about/", "Creative Technology Studio in Jamshedpur — A&M Tech Solutions", company.aboutDescription],
   ["/contact/", "Start a Website or Software Project in Jamshedpur — A&M Tech Solutions", "Discuss a website, web application, business system, or custom software project with A&M Tech Solutions in Jamshedpur, Jharkhand."],
-  ["/legal/terms-and-conditions/", "Terms & Conditions — A&M Tech Solutions", "Draft terms requiring legal review before publication."],
-  ["/legal/privacy-policy/", "Privacy Policy — A&M Tech Solutions", "How A&M Tech Solutions handles enquiries, hosting data, and consent-based website analytics."],
-  ["/legal/free-trial-terms/", "Free Trial Terms — A&M Tech Solutions", "Draft future product trial terms. No public product trial is currently active."],
-  ["/legal/refund-cancellation-policy/", "Refund & Cancellation Policy — A&M Tech Solutions", "Draft refund and cancellation structure requiring legal review."],
-  ["/legal/saas-subscription-terms/", "SaaS Subscription Terms — A&M Tech Solutions", "Draft future software subscription terms. No subscription product is currently represented."],
-  ["/legal/cookie-policy/", "Cookie Policy — A&M Tech Solutions", "How analytics consent, preference storage, and optional Google Analytics measurement work on this website."]
+  ...Object.entries(legalPages).map(([slug, page]) => [
+    `/legal/${slug}/`, `${page.title} — A&M Tech Solutions`, page.description
+  ])
 ];

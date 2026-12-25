@@ -62,6 +62,6 @@ Routes include the home page, services overview, eight service details, solution
 
 1. If a custom production domain is connected, rebuild with its verified `SITE_URL`.
 2. Add verified contact details and a secure form endpoint.
-3. Have all legal drafts reviewed for the actual entity, jurisdiction, operations, providers, commercial terms, and contact details.
-4. Replace portfolio placeholders only with approved, verifiable project content.
-5. Re-audit privacy and cookies after hosting, analytics, forms, embeds, authentication, or billing tools are selected.
+3. Review the website policies before publishing changes. Confirm the responsible legal entity, any required address or grievance contact, applicable jurisdiction, how long enquiries are kept in Formspree and inboxes (including any forwarding), and the effective date. Review the general website and refund terms against actual project agreements. Add product-specific terms when a real trial or subscription is launched.
+4. Publish client quotes, identifiable photos, or measured results only with the client's approval. Record the source, date, scope of permission, and before/after measurement method in internal project notes. Portfolio screenshots that use test records should be labelled as sample data.
+5. Re-audit privacy and cookies when hosting, analytics, forms, embeds, authentication, or billing tools change.

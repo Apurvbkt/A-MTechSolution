@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { company } from "../src/content.js";
-import { routes } from "./routes.mjs";
+import { legacyRoutes, routes } from "./routes.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, "dist");
@@ -168,6 +168,8 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 await writeFile(resolve(output, "sitemap.xml"), sitemap);
 await writeFile(resolve(output, "sitemap.txt"), `${routes.map(([route]) => `${siteUrl}${route}`).join("\n")}\n`);
 await writeFile(resolve(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\nSitemap: ${siteUrl}/sitemap.txt\n`);
+const redirects = Object.entries(legacyRoutes).map(([from, to]) => `${basePath}${from} ${basePath}${to} 301`);
+await writeFile(resolve(output, "_redirects"), `${redirects.join("\n")}\n`);
 await writeFile(resolve(output, "404.html"), htmlForRoute("/404/", "Page Not Found — A&M Tech Solutions", "The requested page could not be found."));
 
 console.log(`Built ${routes.length} routes in ${output}`);

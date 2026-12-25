@@ -1,6 +1,6 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { routes } from "./routes.mjs";
+import { legacyRoutes, routes } from "./routes.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, "dist-github");
@@ -36,10 +36,11 @@ function redirectHtml(target) {
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 
-for (const [route] of routes) {
+const redirectRoutes = [...routes.map(([route]) => [route, route]), ...Object.entries(legacyRoutes)];
+for (const [route, target] of redirectRoutes) {
   const directory = route === "/" ? output : resolve(output, route.slice(1));
   await mkdir(directory, { recursive: true });
-  await writeFile(resolve(directory, "index.html"), redirectHtml(`${targetUrl}${route}`));
+  await writeFile(resolve(directory, "index.html"), redirectHtml(`${targetUrl}${target}`));
 }
 
 const fallbackTarget = `${targetUrl}/`;
@@ -56,5 +57,5 @@ const fallback = redirectHtml(fallbackTarget).replace(
 await writeFile(resolve(output, "404.html"), fallback);
 await writeFile(resolve(output, "robots.txt"), "User-agent: *\nAllow: /\n");
 
-console.log(`Built ${routes.length} GitHub Pages redirects in ${output}`);
+console.log(`Built ${redirectRoutes.length} GitHub Pages redirects in ${output}`);
 console.log(`Redirect target: ${targetUrl}`);

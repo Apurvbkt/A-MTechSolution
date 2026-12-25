@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#34382d"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="m2 2 6 3-6 3" fill="none" stroke="#c8f135" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect width="960" height="720" fill="#181b14"/>
+  <rect width="960" height="720" fill="url(#grid)"/>
+  <g font-family="monospace" font-size="15" letter-spacing="2">
+    <text x="202" y="111" fill="#c8f135">A&amp;M / WORKFLOW STUDY</text>
+    <text x="202" y="619" fill="#c9cec1">ILLUSTRATION · SAMPLE RECORD</text>
+  </g>
+  <g font-family="sans-serif">
+    <text x="199" y="180" fill="#fafaf6" font-weight="700" font-size="53" letter-spacing="-2">Materials by project</text>
+    <g stroke="#c8f135" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M480 307v27"/>
+      <path d="M480 423v27"/>
+    </g>
+    <g fill="#23271e" stroke="#636c51">
+      <rect x="201" y="223" width="558" height="82" rx="8"/>
+      <rect x="201" y="339" width="558" height="82" rx="8"/>
+      <rect x="201" y="455" width="558" height="82" rx="8"/>
+    </g>
+    <g fill="#c8f135" font-family="monospace" font-size="17" font-weight="700">
+      <text x="228" y="271">01</text>
+      <text x="228" y="387">02</text>
+      <text x="228" y="503">03</text>
+    </g>
+    <g fill="#fafaf6" font-weight="700" font-size="24">
+      <text x="283" y="261">Choose the project</text>
+      <text x="283" y="377">Record material details</text>
+      <text x="283" y="493">Review quantities</text>
+    </g>
+    <g fill="#c9cec1" font-size="16">
+      <text x="283" y="284">Example: Site A</text>
+      <text x="283" y="400">Cement · 24 bags · unit rate</text>
+      <text x="283" y="516">On hand: 24 · reorder level: 30</text>
+    </g>
+  </g>
+</svg>

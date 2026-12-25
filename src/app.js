@@ -196,8 +196,12 @@ function analyticsConsentGranted() {
 }
 
 function loadAnalytics() {
-  if (!analyticsId || analyticsLoaded || !analyticsConsentGranted()) return;
+  if (!analyticsId || !analyticsConsentGranted()) return;
   window[`ga-disable-${analyticsId}`] = false;
+  if (analyticsLoaded) {
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
   window.gtag("consent", "default", {
@@ -245,7 +249,7 @@ function trackPageView() {
 
 function setupAnalyticsConsent() {
   const panel = document.querySelector("[data-cookie-consent]");
-  const settingsButton = document.querySelector("[data-cookie-settings]");
+  const settingsButtons = document.querySelectorAll("[data-cookie-settings]");
   if (!panel || !analyticsId) return;
 
   const showPanel = () => {
@@ -271,10 +275,10 @@ function setupAnalyticsConsent() {
     disableAnalytics();
     hidePanel();
   });
-  settingsButton?.addEventListener("click", () => {
+  settingsButtons.forEach((settingsButton) => settingsButton.addEventListener("click", () => {
     showPanel();
     panel.querySelector("[data-consent-accept]")?.focus({ preventScroll: true });
-  });
+  }));
 
   if (!analyticsEventsBound) {
     analyticsEventsBound = true;
@@ -291,19 +295,18 @@ function setupAnalyticsConsent() {
 }
 
 function interfaceVisual() {
+  const inventory = projectBySlug["custom-inventory-system"];
   return `
     <div class="premium-stage" data-hero-art aria-label="A&M project interface composition">
       <div class="premium-stage-grid" aria-hidden="true"></div>
       <div class="premium-stage-index" data-hero-layer data-depth="1"><span>Selected systems</span><span>01—03 / 2026</span></div>
       <div class="premium-screen" data-hero-layer data-depth="2">
-        <div class="premium-browser-bar"><span><i></i><i></i><i></i></span><b>Custom inventory / independent product study</b></div>
+        <div class="premium-browser-bar"><span><i></i><i></i><i></i></span><b>Custom inventory / workflow illustration</b></div>
         <img
-          src="${sitePath("/projects/onsite-replica-login-720.webp")}"
-          srcset="${sitePath("/projects/onsite-replica-login-480.webp")} 480w, ${sitePath("/projects/onsite-replica-login-720.webp")} 720w, ${sitePath("/projects/onsite-replica-login-1090.webp")} 1090w"
-          sizes="(max-width: 700px) calc(100vw - 2.8rem), (max-width: 980px) calc(100vw - 6rem), 45vw"
-          width="1090"
-          height="757"
-          alt="Custom Inventory System login interface preview"
+          src="${sitePath(inventory.media)}"
+          width="960"
+          height="720"
+          alt="${inventory.mediaAlt}"
           loading="lazy"
           decoding="async"
           fetchpriority="low"
@@ -319,13 +322,13 @@ function interfaceVisual() {
         <strong>Field records.<br />Clear settlements.</strong>
         <small>LabourTrack / Site operations</small>
       </div>
-      <p class="premium-stage-caption" data-hero-layer data-depth="1">Real project media + verified interface summaries</p>
+      <p class="premium-stage-caption" data-hero-layer data-depth="1">Selected workflows / A&amp;M portfolio</p>
     </div>`;
 }
 
 function projectVisual(project, detail = false) {
   if (project.media) {
-    return `<div class="project-art project-art-image project-art-${project.visual}"><img src="${sitePath(project.media)}" alt="${project.name} interface preview" loading="${detail ? "eager" : "lazy"}" /><span>Demonstration interface</span></div>`;
+    return `<div class="project-art project-art-image project-art-${project.visual}"><img src="${sitePath(project.media)}" alt="${project.mediaAlt || `${project.name} interface preview`}" loading="${detail ? "eager" : "lazy"}" /><span>${project.mediaLabel || "Product screenshot · sample data"}</span></div>`;
   }
   return `<div class="project-art project-art-${project.visual}" aria-label="Illustrative visual for ${project.name}">
     <div class="project-art-top"><span>A&amp;M / ${project.category}</span><i></i></div>
@@ -349,7 +352,7 @@ function homePage() {
   const manifestoLines = ["Technology should", "remove friction,", "reveal what matters,", "and make the next", "move easier to see."];
   const manifesto = manifestoLines.join(" ");
   const manifestoWords = manifestoLines.map((line) => `<span class="manifesto-text-line">${line.split(" ").map((word) => `<span class="manifesto-word">${[...word].map((character) => `<span class="manifesto-char">${character}</span>`).join("")}</span>`).join(" ")}</span>`).join(" ");
-  const homeProjects = [projectBySlug["onsite-teams-replica"], projectBySlug.paytrack, projectBySlug["costarica-labourtrack"]].filter(Boolean);
+  const homeProjects = [projectBySlug["custom-inventory-system"], projectBySlug.paytrack, projectBySlug["buildestimate-ai"], projectBySlug["costarica-labourtrack"]].filter(Boolean);
   const principles = [
     ["01", "Built around the workflow", "We begin with how the business actually operates—not with a list of fashionable features."],
     ["02", "Clean, maintainable software", "Structure and clarity matter after launch, when real people need to understand and improve the product."],
@@ -428,7 +431,7 @@ function homePage() {
         <div class="product-preview-grid">
           <article class="product-feature reveal"><div><span class="status-chip">Concept / coming soon</span><h3>Operations Hub</h3><p>A connected workspace concept for growing teams that need clearer control of stock, work, approvals, and reporting.</p>${link("/products/operations-hub/", "View concept details", "text-link")}</div><div class="product-categories"><span>Operations</span><span>Inventory</span><span>Approvals</span><span>Reporting</span></div></article>
           <article class="product-feature reveal"><div><span class="status-chip">Product roadmap</span><h3>Focused business tools</h3><p>CRM, inventory, workforce, project, and automation tools will be listed here as each offer becomes ready for real use.</p></div>${link("/products/", "Explore the roadmap", "text-link")}</article>
-          <article class="product-feature reveal"><div><span class="status-chip">Access & trials</span><h3>Real access, when it is ready.</h3><p>Trials and subscriptions will open only when the complete account, support, billing, and cancellation experience is in place.</p></div>${link("/legal/free-trial-terms/", "Read the trial draft", "text-link")}</article>
+          <article class="product-feature reveal"><div><span class="status-chip">Access & trials</span><h3>Explore a guided demo.</h3><p>Ask about the software you want to evaluate. This website currently has no public trial signup.</p></div>${link("/downloads/", "Request software access", "text-link")}</article>
         </div>
       </div>
     </section>
@@ -442,7 +445,7 @@ function homePage() {
 }
 
 function pageHero({ label, title, intro, code = "A&M / 2026", crumbs = [] }) {
-  return `<section class="page-hero"><div class="shell">${crumbs.length ? breadcrumbs(crumbs) : ""}<div class="page-hero-grid reveal"><div>${eyebrow(label)}<h1>${title}</h1></div><div class="page-hero-side"><p>${intro}</p><span class="page-code">${code}</span></div></div></div></section>`;
+  return `<section class="page-hero"><div class="shell">${crumbs.length ? breadcrumbs(crumbs) : ""}<div class="page-hero-grid reveal"><div>${eyebrow(label)}<h1>${title}</h1></div><div class="page-hero-side"><p>${intro}</p>${code ? `<span class="page-code">${code}</span>` : ""}</div></div></div></section>`;
 }
 
 function servicesPage() {
@@ -485,8 +488,10 @@ function solutionsPage() {
 }
 
 function workPage() {
-  return `${pageHero({ label: "Selected work", title: "Software with an operating context.", intro: "Five A&M projects across payments, workforce operations, construction, inventory, and business systems. Each record distinguishes verified detail from information still being prepared." })}
-    <section class="section section-soft"><div class="shell"><div class="project-index-head reveal"><span>05 projects</span><p>Full-stack systems, mobile products, and focused prototypes.</p></div><div class="project-grid">${projects.map((project, index) => projectCard(project, index, index === 0)).join("")}</div></div></section>${finalCta()}`;
+  const featured = projectBySlug["buildestimate-ai"];
+  const work = [featured, ...projects.filter((project) => project !== featured)];
+  return `${pageHero({ label: "Selected work", title: "Software with an operating context.", intro: "Explore how we’ve built tools for estimating, payments, field attendance and inventory. Each project shows what you can see or try today." })}
+    <section class="section section-soft"><div class="shell"><div class="project-index-head reveal"><span>${work.length} projects</span><p>Full-stack systems, mobile products, and focused prototypes.</p></div><div class="project-grid">${work.map((project, index) => projectCard(project, index, index === 0)).join("")}</div></div></section>${finalCta()}`;
 }
 
 function projectDetailPage(project) {
@@ -497,12 +502,16 @@ function projectDetailPage(project) {
   const demoAction = project.demoUrl
     ? externalButton(project.demoUrl, "Open Live Demo")
     : button(`/downloads/${project.slug}/`, "Request Demo");
+  const outcome = project.outcome
+    ? `<section class="section section-soft project-outcome"><div class="shell two-col"><div>${eyebrow("Current outcome")}<h2 class="section-title small">What exists today.</h2></div><div class="prose"><p>${project.outcome}</p>${project.demoUrl ? externalButton(project.demoUrl, "View the live product", "button-ghost") : ""}</div></div></section>`
+    : "";
   return `${pageHero({ label: project.category, title: project.name, intro: project.short, code: project.status, crumbs: [{ label: "Work", href: "/work/" }, { label: project.name }] })}
     <section class="section project-overview"><div class="shell"><div class="project-detail-visual reveal">${projectVisual(project, true)}</div><div class="project-detail-meta"><span>${project.category}</span><span>${project.status}</span></div></div></section>
     <section class="section section-accent project-access"><div class="shell access-strip"><div><span class="page-code">Demo / controlled access</span><h2>See the product. Request the right release.</h2><p>${project.demoStatus}. Software files are never exposed as anonymous public downloads.</p></div><div class="button-row">${demoAction}${button(`/downloads/${project.slug}/`, "Download / Access", "button-ghost")}</div></div></section>
     <section class="section"><div class="shell project-story"><div>${eyebrow("The operating problem")}<h2 class="section-title small">Why this project needed to exist.</h2></div><div class="prose"><p>${project.problem}</p></div><div>${eyebrow("The product direction")}<h2 class="section-title small">What was built.</h2></div><div class="prose"><p>${project.solution}</p></div></div></section>
     <section class="section section-dark"><div class="shell"><div class="section-heading-row"><div>${eyebrow("Verified scope")}<h2 class="section-title small">The work, at a glance.</h2></div><p class="section-lede">Only capabilities confirmed by the project source or supplied project record are included.</p></div><div class="project-highlight-list">${project.highlights.map((highlight, index) => `<div class="project-highlight reveal"><span>${String(index + 1).padStart(2, "0")}</span><strong>${highlight}</strong></div>`).join("")}</div></div></section>
     <section class="section"><div class="shell two-col"><div>${eyebrow("Technology")}<h2 class="section-title small">Tools matched to the product.</h2></div><div>${technologies}<p class="project-note">${project.note}</p></div></div></section>
+    ${outcome}
     <section class="section section-soft"><div class="shell"><div class="section-heading-row"><div>${eyebrow("More work")}<h2 class="section-title small">Continue through the archive.</h2></div>${link("/work/", "View all projects", "text-link")}</div><div class="project-related">${related.map((item, index) => projectCard(item, index)).join("")}</div></div></section>${finalCta()}`;
 }
 
@@ -533,7 +542,7 @@ function accessRequestPage(project) {
         <input type="hidden" name="formType" value="software-access" />
         <input type="hidden" name="formStartedAt" value="${Date.now()}" />
         <div class="form-actions"><button class="button" type="submit">Contact Admin</button><button class="button button-ghost" type="button" id="copy-access-request">Copy Request</button></div>
-        <p class="form-note">No software will download automatically. The administrator must approve and respond to the request.</p>
+        <p class="form-note">The administrator reviews each request before sharing access. See our ${link("/legal/privacy-policy/", "Privacy Policy", "text-link")} for how we handle submitted details.</p>
         <div id="access-form-status" class="form-status" role="status" aria-live="polite"></div>
       </form>
     </div></section>`;
@@ -549,7 +558,7 @@ function workTemplatePage() {
 function productsPage() {
   return `${pageHero({ label: "Products", title: "Software, when it's ready to work.", intro: "A directory for ready-to-use products and future product categories. No product is marked available until the service, support, account, and commercial experience actually exist." })}
     <section class="section"><div class="shell"><div class="directory-grid">${productCategories.map((product, index) => `<article class="directory-card ${index === 0 ? "primary" : ""} reveal"><div><span class="status-chip">${product.status}</span><h${index === 0 ? "2" : "3"}>${product.name}</h${index === 0 ? "2" : "3"}><p>${product.description}</p></div>${product.slug ? link(`/products/${product.slug}/`, "View concept details", "text-link") : `<span class="page-code">Not currently available</span>`}</article>`).join("")}</div></div></section>
-    <section class="section section-soft"><div class="shell two-col"><div>${eyebrow("Future subscriptions")}<h2 class="section-title small">Architecture before promotion.</h2></div><div class="prose"><p>When an eligible product is ready, its trial and subscription model should define eligibility, server-enforced entitlements, verification, billing, cancellation, notifications, renewal, and data handling as one coherent experience.</p><p>Until then, the useful action is a product conversation or an honest early-access request—not a simulated checkout.</p>${link("/legal/saas-subscription-terms/", "Review the subscription draft", "text-link")}</div></div></section>${finalCta()}`;
+    <section class="section section-soft"><div class="shell two-col"><div>${eyebrow("Software access")}<h2 class="section-title small">Try a guided walkthrough.</h2></div><div class="prose"><p>Ask us to walk you through a portfolio project or discuss the workflow you want to build. Public trial signup and subscription checkout are currently unavailable on this website.</p>${link("/downloads/", "Explore demo access", "text-link")}</div></div></section>${finalCta()}`;
 }
 
 function insightsPage() {
@@ -630,7 +639,7 @@ function contactPage() {
         </div>
         <input type="hidden" name="formStartedAt" value="${Date.now()}" />
         <div class="form-actions"><button class="button" type="submit">Send project inquiry</button><button class="button button-ghost" type="button" id="copy-inquiry">Copy inquiry</button></div>
-        <p class="form-note">Your inquiry is sent securely through our form delivery provider. If delivery fails, the form will keep your message and show an error instead of reporting a false success.</p>
+        <p class="form-note">We use your details to respond to your inquiry. See our ${link("/legal/privacy-policy/", "Privacy Policy", "text-link")} for how we handle submissions.</p>
         <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
       </form>
     </div></section>`;
@@ -641,9 +650,25 @@ function formField(name, label, type, required, placeholder) {
 }
 
 function legalPage(slug, page) {
-  const effective = config.effectiveDate || "Effective date to be confirmed";
-  return `${pageHero({ label: "Legal draft", title: page.title, intro: page.intro, code: effective, crumbs: [{ label: "Legal" }, { label: page.title }] })}
-    <section class="section"><div class="shell legal-layout"><aside class="legal-toc"><h2>On this page</h2>${page.sections.map(([title], index) => `<a href="#section-${index + 1}">${title}</a>`).join("")}</aside><article><div class="draft-banner">Draft requiring legal review. Company identity, jurisdiction, contact information, and commercial commitments have not been confirmed.</div>${page.sections.map(([title, copy], index) => `<section class="legal-section" id="section-${index + 1}"><h2>${title}</h2><p>${copy}</p></section>`).join("")}</article></div></section>`;
+  const effective = config.effectiveDate ? `Effective ${config.effectiveDate}` : null;
+  const reviewNotice = page.reviewNotice ? `<p class="draft-banner">${page.reviewNotice}</p>` : "";
+  const relatedPolicy = slug === "privacy-policy"
+    ? link("/legal/cookie-policy/", "Read our Cookie Policy", "text-link")
+    : "";
+  const cookieSettings = slug === "cookie-policy"
+    ? '<button class="button button-ghost" type="button" data-cookie-settings>Cookie settings</button>'
+    : "";
+  return `${pageHero({ label: page.label || "Website policies", title: page.title, intro: page.intro, code: effective, crumbs: [{ label: "Legal" }, { label: page.title }] })}
+    <section class="section">
+      <div class="shell legal-layout">
+        <aside class="legal-toc"><h2>On this page</h2>${page.sections.map(([title], index) => `<a href="#section-${index + 1}">${title}</a>`).join("")}</aside>
+        <article>
+          ${reviewNotice}
+          ${page.sections.map(([title, copy], index) => `<section class="legal-section" id="section-${index + 1}"><h2>${title}</h2><p>${copy}</p></section>`).join("")}
+          ${relatedPolicy || cookieSettings ? `<div class="legal-actions">${relatedPolicy}${cookieSettings}</div>` : ""}
+        </article>
+      </div>
+    </section>`;
 }
 
 function finalCta() {
@@ -677,7 +702,7 @@ function resolveRoute(path) {
   if (path === "/about/") return { page: aboutPage(), title: "Creative Technology Studio in Jamshedpur — A&M Tech Solutions", description: company.aboutDescription };
   if (path === "/contact/") return { page: contactPage(), title: "Start a Website or Software Project in Jamshedpur — A&M Tech Solutions", description: "Discuss a website, web application, business system, or custom software project with A&M Tech Solutions in Jamshedpur, Jharkhand." };
   const legalMatch = path.match(/^\/legal\/([^/]+)\/$/);
-  if (legalMatch && legalBySlug[legalMatch[1]]) { const page = legalBySlug[legalMatch[1]]; return { page: legalPage(legalMatch[1], page), title: `${page.title} — A&M Tech Solutions`, description: `Draft ${page.title.toLowerCase()} for A&M Tech Solutions, requiring review before publication.` }; }
+  if (legalMatch && legalBySlug[legalMatch[1]]) { const page = legalBySlug[legalMatch[1]]; return { page: legalPage(legalMatch[1], page), title: `${page.title} — A&M Tech Solutions`, description: page.description }; }
   return { page: notFoundPage(), title: "Page Not Found — A&M Tech Solutions", description: "The requested page could not be found.", notFound: true };
 }
 
