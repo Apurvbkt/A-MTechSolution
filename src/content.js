@@ -1,6 +1,7 @@
 const founder = {
   name: "Apurva Bhakat",
-  role: "Founder & Software Developer"
+  role: "Founder & Software Developer",
+  linkedInUrl: "https://www.linkedin.com/in/apurva-bhakat-a01911213/"
 };
 
 export const company = {

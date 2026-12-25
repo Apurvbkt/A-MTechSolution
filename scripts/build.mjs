@@ -52,7 +52,8 @@ function structuredDataForRoute(route, title, description) {
         "@type": "Person",
         "@id": `${siteUrl}/about/#founder`,
         name: company.founder.name,
-        jobTitle: company.founder.role
+        jobTitle: company.founder.role,
+        sameAs: [company.founder.linkedInUrl]
       }
     } : {}),
     url: `${siteUrl}/`,

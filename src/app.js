@@ -93,6 +93,11 @@ function externalButton(href, label, variant = "") {
   return `<a class="button ${variant}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
 
+function founderProfileLink() {
+  const { name, linkedInUrl } = company.founder;
+  return `<a class="founder-profile-link" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer" aria-label="${name} on LinkedIn (opens in a new tab)">${name}</a>`;
+}
+
 function eyebrow(text) {
   return `<p class="eyebrow">${text}</p>`;
 }
@@ -365,7 +370,7 @@ function homePage() {
             <span class="hero-title-line" aria-hidden="true"><span class="hero-title-line-inner"><em>your business.</em></span></span>
           </h1>
           <p class="hero-copy" data-hero-support>A Jamshedpur-based creative technology studio building business websites, web applications, and custom software around the way your team actually works.</p>
-          <p class="hero-founder" data-hero-support>Founded by ${link("/about/", company.founder.name)}</p>
+          <p class="hero-founder" data-hero-support>Founded by ${founderProfileLink()}</p>
           <div class="button-row" data-hero-support>${button("/contact/", "Start a Project")}${button("/services/", "Explore Our Services", "button-ghost")}</div>
           <p class="availability" data-hero-support><span class="availability-dot"></span>${company.availability}</p>
           <div class="hero-disciplines" data-hero-support aria-label="A&M delivery disciplines"><span>Discover</span><span>Design</span><span>Build</span><span>Support</span></div>
@@ -579,7 +584,7 @@ function aboutPage() {
       <div class="shell two-col founder-layout">
         <div>
           ${eyebrow("Meet the founder")}
-          <h2 class="section-title small" id="founder-name">${company.founder.name}</h2>
+          <h2 class="section-title small" id="founder-name">${founderProfileLink()}</h2>
           <p class="founder-role">${company.founder.role}</p>
         </div>
         <div class="prose">
