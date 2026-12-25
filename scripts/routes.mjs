@@ -1,3 +1,5 @@
+import { company } from "../src/content.js";
+
 export const routes = [
   ["/", "Websites, Apps & Custom Software in Jamshedpur | A&M Tech Solutions", "A&M Tech Solutions builds business websites, web apps, CRM, ERP, inventory systems, and custom software for businesses in Jamshedpur, Jharkhand, across India and worldwide."],
   ["/services/", "Website & Software Development Services in Jamshedpur — A&M Tech Solutions", "Website development, web applications, CRM, ERP, SaaS, automation, product design, and technical support in Jamshedpur, Jharkhand."],
@@ -29,7 +31,7 @@ export const routes = [
   ["/insights/business-website-cost-jamshedpur/", "What does a business website cost in Jamshedpur? — A&M Tech Solutions", "A practical guide to website cost factors, quotation comparison, and planning a business website in Jamshedpur without choosing on price alone."],
   ["/insights/inventory-system-vs-spreadsheets/", "When should a business replace spreadsheets with an inventory system? — A&M Tech Solutions", "Signs that inventory spreadsheets are becoming risky, and how businesses can move to a practical stock system in stages."],
   ["/insights/ai-automation-readiness-small-business/", "Is your business ready for AI automation or an AI agent? — A&M Tech Solutions", "A practical readiness checklist for businesses considering AI automation, AI agents, and workflow integration without the hype."],
-  ["/about/", "Creative Technology Studio in Jamshedpur — A&M Tech Solutions", "Meet A&M Tech Solutions, a Jamshedpur-based creative technology studio building practical websites, applications, and business software."],
+  ["/about/", "Creative Technology Studio in Jamshedpur — A&M Tech Solutions", company.aboutDescription],
   ["/contact/", "Start a Website or Software Project in Jamshedpur — A&M Tech Solutions", "Discuss a website, web application, business system, or custom software project with A&M Tech Solutions in Jamshedpur, Jharkhand."],
   ["/legal/terms-and-conditions/", "Terms & Conditions — A&M Tech Solutions", "Draft terms requiring legal review before publication."],
   ["/legal/privacy-policy/", "Privacy Policy — A&M Tech Solutions", "How A&M Tech Solutions handles enquiries, hosting data, and consent-based website analytics."],

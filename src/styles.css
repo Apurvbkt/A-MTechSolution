@@ -397,6 +397,9 @@ h1, h2, h3, blockquote { text-wrap: balance; }
 .hero-title-line { display: block; overflow: hidden; margin-bottom: -0.08em; padding-bottom: 0.08em; }
 .hero-title-line-inner { display: block; }
 .hero-copy { max-width: 39rem; margin: 2rem 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.hero-founder { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.hero-founder a { color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 0.18em; }
+.hero-founder a:hover { text-decoration-thickness: 2px; }
 .availability { display: flex; align-items: center; gap: 0.65rem; margin-top: 2rem; color: var(--muted); font: 400 0.73rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.07em; }
 .availability-dot { width: 0.58rem; height: 0.58rem; border-radius: 50%; background: var(--accent-dark); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent); }
 .hero-disciplines { display: flex; flex-wrap: wrap; gap: 0.55rem 1.1rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font: 500 0.62rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -704,6 +707,10 @@ h1, h2, h3, blockquote { text-wrap: balance; }
 
 .about-statement { display: grid; grid-template-columns: 0.35fr 0.65fr; gap: 4rem; }
 .about-statement p { margin: 0; font-size: clamp(2rem, 5vw, 4.9rem); line-height: 1.09; letter-spacing: -0.045em; }
+.founder-section { scroll-margin-top: 6rem; }
+.founder-layout { align-items: center; row-gap: 1.5rem; }
+.founder-layout .prose p { max-width: 34rem; margin: 0; font-size: clamp(1rem, 1.7vw, 1.25rem); }
+.founder-role { margin: 0.7rem 0 0; color: var(--muted); }
 .vision-line { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; }
 .vision-line blockquote { margin: 0; font-size: clamp(2.3rem, 5vw, 5rem); line-height: 1.06; letter-spacing: -0.05em; }
 

@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { company } from "../src/content.js";
 import { routes } from "./routes.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -46,6 +47,14 @@ function structuredDataForRoute(route, title, description) {
     "@id": organizationId,
     name: "A&M Tech Solutions",
     alternateName: ["A&M Tech", "A&M Tech Solutions India"],
+    ...(route === "/" || route === "/about/" ? {
+      founder: {
+        "@type": "Person",
+        "@id": `${siteUrl}/about/#founder`,
+        name: company.founder.name,
+        jobTitle: company.founder.role
+      }
+    } : {}),
     url: `${siteUrl}/`,
     logo: {
       "@type": "ImageObject",

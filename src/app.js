@@ -365,6 +365,7 @@ function homePage() {
             <span class="hero-title-line" aria-hidden="true"><span class="hero-title-line-inner"><em>your business.</em></span></span>
           </h1>
           <p class="hero-copy" data-hero-support>A Jamshedpur-based creative technology studio building business websites, web applications, and custom software around the way your team actually works.</p>
+          <p class="hero-founder" data-hero-support>Founded by ${link("/about/", company.founder.name)}</p>
           <div class="button-row" data-hero-support>${button("/contact/", "Start a Project")}${button("/services/", "Explore Our Services", "button-ghost")}</div>
           <p class="availability" data-hero-support><span class="availability-dot"></span>${company.availability}</p>
           <div class="hero-disciplines" data-hero-support aria-label="A&M delivery disciplines"><span>Discover</span><span>Design</span><span>Build</span><span>Support</span></div>
@@ -574,10 +575,22 @@ function aboutPage() {
     ["06", "Build toward ownership", "Documentation, structure, and sensible technology choices reduce unnecessary dependence."]
   ];
   return `${pageHero({ label: `About A&M / ${company.city}`, title: "Business thinking, expressed through software.", intro: "A&M Tech Solutions is an independent creative technology studio based in Jamshedpur, Jharkhand, India, building websites, applications, and operational systems for teams that need technology to do a real job." })}
+    <section class="section section-soft founder-section" id="founder" aria-labelledby="founder-name">
+      <div class="shell two-col founder-layout">
+        <div>
+          ${eyebrow("Meet the founder")}
+          <h2 class="section-title small" id="founder-name">${company.founder.name}</h2>
+          <p class="founder-role">${company.founder.role}</p>
+        </div>
+        <div class="prose">
+          <p>${company.founder.name} founded A&amp;M Tech Solutions, a studio based in ${company.city}, ${company.region}. The studio builds business websites, web applications, and custom software around the way teams actually work.</p>
+        </div>
+      </div>
+    </section>
     <section class="section"><div class="shell about-statement"><div>${eyebrow("What we do")}</div><p>We turn complex business needs into digital products that are clear enough to use, strong enough to rely on, and sensible enough to maintain.</p></div></section>
     <section class="section section-dark"><div class="shell two-col"><div>${eyebrow("Who we serve")}<h2 class="section-title small">From a first serious presence to connected operations.</h2></div><div class="prose"><p>We work toward solutions for startups, small businesses, growing companies, and established organisations. Some need a website that explains the business properly. Others need a customer portal, a CRM shaped around their sales process, or an operational system that replaces fragmented records.</p><p>The common thread is not company size. It is a meaningful business problem and a willingness to make the workflow clearer.</p><p><strong>Identity note:</strong> A&M Tech Solutions is an independent India-based studio operating from Jamshedpur, Jharkhand. It is not affiliated with similarly named businesses in Bangladesh or other countries.</p></div></div></section>
     <section class="section"><div class="shell"><div class="section-heading-row"><div>${eyebrow("Principles")}<h2 class="section-title small">How we think about reliable work.</h2></div><p class="section-lede">A practical foundation for design, engineering, communication, and long-term product decisions.</p></div><div class="principles">${values.map(([number, title, copy]) => `<article class="principle reveal"><span class="principle-index">${number}</span><h3>${title}</h3><p>${copy}</p></article>`).join("")}</div></div></section>
-    <section class="section section-accent"><div class="shell vision-line"><div>${eyebrow("Long-term direction")}<p>Founder and team profiles can be added here when verified details are ready for publication.</p></div><blockquote>Build a company known for useful software and straightforward partnerships.</blockquote></div></section>${finalCta()}`;
+    <section class="section section-accent"><div class="shell vision-line"><div>${eyebrow("Long-term direction")}</div><blockquote>Build a company known for useful software and straightforward partnerships.</blockquote></div></section>${finalCta()}`;
 }
 
 function contactPage() {
@@ -656,7 +669,7 @@ function resolveRoute(path) {
   if (path === "/insights/") return { page: insightsPage(), title: "Website, Software & Automation Insights — A&M Tech Solutions", description: "Practical original guides for businesses planning websites, inventory systems, AI automation, and custom software in Jamshedpur and across India." };
   const insightMatch = path.match(/^\/insights\/([^/]+)\/$/);
   if (insightMatch && articleBySlug[insightMatch[1]]) { const article = articleBySlug[insightMatch[1]]; return { page: insightDetailPage(article), title: `${article.title} — A&M Tech Solutions`, description: article.description }; }
-  if (path === "/about/") return { page: aboutPage(), title: "Creative Technology Studio in Jamshedpur — A&M Tech Solutions", description: "Meet A&M Tech Solutions, a Jamshedpur-based creative technology studio building practical websites, applications, and business software." };
+  if (path === "/about/") return { page: aboutPage(), title: "Creative Technology Studio in Jamshedpur — A&M Tech Solutions", description: company.aboutDescription };
   if (path === "/contact/") return { page: contactPage(), title: "Start a Website or Software Project in Jamshedpur — A&M Tech Solutions", description: "Discuss a website, web application, business system, or custom software project with A&M Tech Solutions in Jamshedpur, Jharkhand." };
   const legalMatch = path.match(/^\/legal\/([^/]+)\/$/);
   if (legalMatch && legalBySlug[legalMatch[1]]) { const page = legalBySlug[legalMatch[1]]; return { page: legalPage(legalMatch[1], page), title: `${page.title} — A&M Tech Solutions`, description: `Draft ${page.title.toLowerCase()} for A&M Tech Solutions, requiring review before publication.` }; }

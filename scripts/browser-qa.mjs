@@ -24,6 +24,7 @@ if (!edgePath) throw new Error("No supported Edge or Chrome executable was found
 const routes = routeMetadata.map(([route]) => route);
 
 const builtHomeHtml = await readFile(resolve(root, "dist", "index.html"), "utf8");
+const builtAboutHtml = await readFile(resolve(root, "dist", "about", "index.html"), "utf8");
 const builtWebsiteServiceHtml = await readFile(resolve(root, "dist", "services", "website-development", "index.html"), "utf8");
 const builtAppJs = await readFile(resolve(root, "dist", "src", "app.js"), "utf8");
 const builtSitemapText = await readFile(resolve(root, "dist", "sitemap.txt"), "utf8");
@@ -41,6 +42,11 @@ const staticSeo = {
   websiteSchema: builtHomeHtml.includes('"@type":"WebSite"') && builtHomeHtml.includes('"name":"A&M Tech Solutions"') && builtHomeHtml.includes('"alternateName":"A&M Tech"') && !builtHomeHtml.includes('"alternateName":["A&M Tech Solutions India","amteches.in"]'),
   serviceSchema: builtWebsiteServiceHtml.includes('"@type":"Service"'),
   aboutIdentity: builtAppJs.includes("independent India-based studio") && builtAppJs.includes("not affiliated with similarly named businesses"),
+  founderCredit: builtHomeHtml.includes('class="hero-founder"') && builtHomeHtml.includes('data-link>Apurva Bhakat</a>') && builtAboutHtml.includes('id="founder-name">Apurva Bhakat</h2>') && [builtHomeHtml, builtAboutHtml].every(html => {
+    const structuredData = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+    const organization = structuredData && JSON.parse(structuredData[1])["@graph"].find(item => item["@type"] === "Organization");
+    return organization?.founder?.["@type"] === "Person" && organization.founder.name === "Apurva Bhakat";
+  }),
   textSitemap: builtSitemapText.split(/\r?\n/).filter(Boolean).length === routes.length && builtSitemapText.startsWith(`${expectedSiteUrl}/`)
 };
 if (Object.values(staticSeo).some(value => value !== true)) throw new Error(`Generated SEO metadata failed QA: ${JSON.stringify(staticSeo)}`);
@@ -331,6 +337,19 @@ try {
     return { endpoint, heading: document.querySelector("h1")?.textContent.trim(), forbiddenDownloads, status: document.querySelector("#access-form-status")?.textContent.trim(), success: document.querySelector("#access-form-status")?.classList.contains("success"), overflow: document.documentElement.scrollWidth > innerWidth };
   })()`);
   if (!access.endpoint?.startsWith("https://formspree.io/f/") || access.heading !== "PayTrack" || access.forbiddenDownloads || !access.success || !access.status?.includes("received") || access.overflow) throw new Error(`PayTrack access gate failed QA: ${JSON.stringify(access)}`);
+
+  for (const [width, height] of [[390, 844], [1440, 1000]]) {
+    await navigate("/", width, height);
+    await evaluate(`document.querySelector(".hero-founder a").click()`);
+    const expectedAboutPath = expectedPathForRoute("/about/");
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (await evaluate(`location.pathname === ${JSON.stringify(expectedAboutPath)}`)) break;
+      await delay(100);
+    }
+    const founder = await evaluate(`({ path: location.pathname, name: document.querySelector("#founder-name")?.textContent.trim(), overflow: document.documentElement.scrollWidth > innerWidth })`);
+    if (founder.path !== expectedAboutPath || founder.name !== "Apurva Bhakat" || founder.overflow) throw new Error(`Founder link or About layout failed at ${width}px: ${JSON.stringify(founder)}`);
+  }
+
   if (browserErrors.length) throw new Error(`Browser errors detected: ${browserErrors.join(", ")}`);
   if (networkFailures.length) throw new Error(`Network failures detected: ${networkFailures.join(", ")}`);
 

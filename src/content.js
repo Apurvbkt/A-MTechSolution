@@ -1,6 +1,13 @@
+const founder = {
+  name: "Apurva Bhakat",
+  role: "Founder & Software Developer"
+};
+
 export const company = {
   name: "A&M Tech Solutions",
   shortName: "A&M",
+  founder,
+  aboutDescription: `Meet ${founder.name}, founder of A&M Tech Solutions, a Jamshedpur studio building websites, web applications, and custom software.`,
   positioning: "We build digital products that move businesses forward.",
   description: "From your first website to the systems that run your business, we turn complex ideas into practical digital products.",
   availability: "Project enquiries open",
