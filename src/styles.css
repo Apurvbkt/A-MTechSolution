@@ -632,10 +632,12 @@ h1, h2, h3, blockquote { text-wrap: balance; }
 }
 .site-footer .verified-note, .site-footer .verified-note a { color: var(--ink); }
 .footer-socials { display: flex; gap: 0.65rem; margin-top: 1.25rem; }
-.social-placeholder { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; color: #aeb0a8; border: 1px solid #41443d; border-radius: 50%; background: #171914; cursor: default; }
-.social-placeholder svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
-.social-placeholder svg rect, .social-placeholder svg circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
-.social-placeholder svg .social-icon-dot { fill: currentColor; stroke: none; }
+.social-icon { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; color: #aeb0a8; border: 1px solid #41443d; border-radius: 50%; background: #171914; }
+.social-icon svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+.social-icon svg rect, .social-icon svg circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.social-icon svg .social-icon-dot { fill: currentColor; stroke: none; }
+a.social-icon:hover, a.social-icon:focus-visible { color: var(--accent); border-color: var(--accent); }
+a.social-icon:focus-visible { outline-color: var(--accent); }
 .footer-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 .footer-col h3 { margin: 0 0 1.2rem; color: #84877f; font: 400 0.64rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .footer-col a, .footer-col span { display: block; width: fit-content; margin: 0.75rem 0; color: #d6d7d1; font-size: 0.8rem; }

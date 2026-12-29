@@ -120,6 +120,10 @@ function header(path) {
     </header>`;
 }
 
+function footerSocialLink(label, url, icon) {
+  return `<a class="social-icon" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label} (opens in a new tab)">${icon}</a>`;
+}
+
 function footer() {
   const year = new Date().getFullYear();
   return `
@@ -131,13 +135,11 @@ function footer() {
             <p>${company.description}</p>
             <p class="footer-location">Independent creative technology studio based in ${company.city}, ${company.region}, India, serving businesses across the country.</p>
             <p class="verified-note">Email: <a href="mailto:${contactEmail}">${contactEmail}</a><br />Phone: <a href="tel:${contactPhoneHref}">${contactPhone}</a> · <a href="https://wa.me/${whatsappPhone}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
-            <div class="footer-socials" aria-label="Social profiles coming soon">
-              <span class="social-placeholder" role="img" aria-label="LinkedIn profile link coming soon" title="LinkedIn — link coming soon">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 7.7A2.2 2.2 0 1 0 5.2 3.3a2.2 2.2 0 0 0 0 4.4ZM3.4 20.7H7V9.2H3.4v11.5ZM9.2 9.2h3.4v1.6h.1c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.5 4.5 5.8v6.1h-3.6v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.5H9.7V9.2h-.5Z" /></svg>
-              </span>
-              <span class="social-placeholder" role="img" aria-label="Instagram profile link coming soon" title="Instagram — link coming soon">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" /><circle cx="12" cy="12" r="4.1" /><circle cx="17.45" cy="6.65" r="1" class="social-icon-dot" /></svg>
-              </span>
+            <div class="footer-socials" role="group" aria-label="Social links">
+              ${footerSocialLink("A&M Tech Solutions Services on LinkedIn", company.linkedInServicesUrl,
+                '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 7.7A2.2 2.2 0 1 0 5.2 3.3a2.2 2.2 0 0 0 0 4.4ZM3.4 20.7H7V9.2H3.4v11.5ZM9.2 9.2h3.4v1.6h.1c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.5 4.5 5.8v6.1h-3.6v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.5H9.7V9.2h-.5Z" /></svg>')}
+              ${footerSocialLink("A&M Tech Solutions on Instagram", company.instagramUrl,
+                '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" /><circle cx="12" cy="12" r="4.1" /><circle cx="17.45" cy="6.65" r="1" class="social-icon-dot" /></svg>')}
             </div>
           </div>
           <nav class="footer-nav" aria-label="Footer navigation">

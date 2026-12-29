@@ -7,6 +7,8 @@ const founder = {
 export const company = {
   name: "A&M Tech Solutions",
   shortName: "A&M",
+  linkedInServicesUrl: "https://www.linkedin.com/services/page/80008a349764997a14/",
+  instagramUrl: "https://www.instagram.com/amteches.in/",
   founder,
   aboutDescription: `Meet ${founder.name}, founder of A&M Tech Solutions, a Jamshedpur studio building websites, web applications, and custom software.`,
   positioning: "We build digital products that move businesses forward.",
