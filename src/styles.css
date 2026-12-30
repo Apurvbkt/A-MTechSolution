@@ -515,6 +515,8 @@ h1, h2, h3, blockquote { text-wrap: balance; }
 .project-art-image.project-art-inventory { background: #181b14; }
 .project-art-image.project-art-inventory img { object-fit: contain; }
 .project-art-image img { width: 100%; height: 100%; min-height: 20rem; object-fit: cover; object-position: center; transition: transform 500ms ease; }
+.project-art-image.project-art-ledger { background: #fff; }
+.project-art-image.project-art-ledger img { object-position: top; }
 .project-card:hover .project-art-image img { transform: scale(1.025); }
 .project-art-image span { position: absolute; right: 1rem; bottom: 1rem; padding: 0.5rem 0.65rem; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: var(--accent); font: 600 0.58rem/1 var(--mono); text-transform: uppercase; }
 

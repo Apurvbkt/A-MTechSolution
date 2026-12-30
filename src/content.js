@@ -283,6 +283,26 @@ export const projects = [
     note: "A production deployment exists. Demo credentials and private administrative access are intentionally not published here."
   },
   {
+    slug: "hisab-kitab",
+    name: "Hisab Kitab",
+    category: "Expenses / Mobile ledger",
+    status: "Live web app",
+    short: "A mobile-first ledger for tracking advances, expenses, returned cash, and monthly balances.",
+    problem: "When a manager receives cash for day-to-day expenses, advances, purchases, and returned amounts can end up in separate notes. Reconciling those records at the end of the month takes extra work.",
+    solution: "Hisab Kitab records each advance, expense, and return by date and purpose in a private ledger. It keeps a running balance, shows the month's activity, and generates a PDF report for review.",
+    highlights: ["Date-wise advance, expense, and return entries", "Running balance and monthly transaction history", "Monthly PDF reports", "Google or email OTP sign-in"],
+    technologies: ["JavaScript", "Neon Postgres", "Firebase Hosting"],
+    demoStatus: "Live web app · sign-in required",
+    demoUrl: "https://hisab-kitab-amtech-2026.web.app/",
+    demoRequiresSignIn: true,
+    downloadSummary: "Open the live ledger in your browser, or contact the administrator for an app walkthrough or installation help.",
+    visual: "ledger",
+    media: "/projects/hisab-kitab-report.png",
+    mediaAlt: "Hisab Kitab monthly expense report with sample advances, expenses, returned cash, and running balances",
+    mediaLabel: "Monthly PDF · sample data",
+    note: "The mobile-friendly web app is installable from supported browsers. The report shown here uses sample transactions."
+  },
+  {
     slug: "buildestimate-ai",
     name: "BuildEstimate AI",
     category: "Construction / Estimation",

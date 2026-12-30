@@ -220,7 +220,7 @@ try {
       premiumCards: document.querySelectorAll(".premium-card").length,
       premiumImageLoaded: document.querySelector(".premium-screen img")?.naturalWidth > 0,
       featuredProject: document.querySelector(".project-grid-home .project-card h3")?.textContent.trim(),
-      socialPlaceholders: document.querySelectorAll(".social-placeholder").length,
+      footerLinks: [...document.querySelectorAll(".footer-socials a")].map(anchor => anchor.href),
       backToTop: Boolean(document.querySelector("[data-back-to-top]")),
       nativeScrollbarWidth: innerWidth - document.documentElement.clientWidth,
       customScroller: Boolean(document.querySelector("#scroll-indicator")),
@@ -239,7 +239,9 @@ try {
   })()`);
   if (desktop.scrollWidth > desktop.width) throw new Error(`Desktop overflow: viewport ${desktop.width}px, document ${desktop.scrollWidth}px.`);
   if (!desktop.menuHidden) throw new Error("Desktop navigation did not replace the mobile control.");
-  if (!desktop.instrumentFont || !desktop.monoFont || !desktop.premiumStage || desktop.premiumCards !== 2 || !desktop.premiumImageLoaded || desktop.featuredProject !== "Custom Inventory System" || desktop.socialPlaceholders !== 2 || !desktop.backToTop || desktop.nativeScrollbarWidth !== 0 || !desktop.customScroller || desktop.heroLines !== 3 || !desktop.heroSettled || desktop.heroSupportOpacity < 0.99) throw new Error(`Premium visual system failed QA: ${JSON.stringify(desktop)}`);
+  if (!desktop.instrumentFont || !desktop.monoFont || !desktop.premiumStage || desktop.premiumCards !== 2 || !desktop.premiumImageLoaded || desktop.featuredProject !== "Custom Inventory System" || !desktop.backToTop || desktop.nativeScrollbarWidth !== 0 || !desktop.customScroller || desktop.heroLines !== 3 || !desktop.heroSettled || desktop.heroSupportOpacity < 0.99) throw new Error(`Premium visual system failed QA: ${JSON.stringify(desktop)}`);
+  const expectedFooterLinks = ["https://www.linkedin.com/services/page/80008a349764997a14/", "https://www.instagram.com/amteches.in/"];
+  if (desktop.footerLinks.length !== expectedFooterLinks.length || !expectedFooterLinks.every(url => desktop.footerLinks.includes(url))) throw new Error(`Footer social links failed QA: ${JSON.stringify(desktop.footerLinks)}`);
   if (desktop.title !== "Websites, Apps & Custom Software in Jamshedpur | A&M Tech Solutions" || !desktop.localPresence || !desktop.footerLocation || !desktop.indiaIdentity || desktop.twitterCard !== "summary_large_image" || !desktop.basePathLinksValid) throw new Error(`Local SEO system failed QA: ${JSON.stringify(desktop)}`);
   const desktopShot = await cdp("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
   await writeFile(resolve(artifacts, "home-desktop.png"), Buffer.from(desktopShot.data, "base64"));
@@ -318,7 +320,8 @@ try {
   if (project.heading !== "PayTrack" || project.highlights < 3 || project.overflow || project.imageFailures || project.demoHref !== "https://paytrack.paytrack-apurv.workers.dev/" || !project.accessHref?.endsWith("/downloads/paytrack/")) throw new Error(`PayTrack project route failed QA: ${JSON.stringify(project)}`);
   const portfolioChecks = [
     ["/work/custom-inventory-system/", "Custom Inventory System", "/custom-inventory-workflow.svg", "Workflow illustration"],
-    ["/work/buildestimate-ai/", "BuildEstimate AI", "/buildestimate-workspace.webp", "Prototype screen · sample data"]
+    ["/work/buildestimate-ai/", "BuildEstimate AI", "/buildestimate-workspace.webp", "Prototype screen · sample data"],
+    ["/work/hisab-kitab/", "Hisab Kitab", "/hisab-kitab-report.png", "Monthly PDF · sample data"]
   ];
   for (const [route, heading, asset, label] of portfolioChecks) {
     await navigate(route, 390, 844);
@@ -397,7 +400,7 @@ try {
   if (browserErrors.length) throw new Error(`Browser errors detected: ${browserErrors.join(", ")}`);
   if (networkFailures.length) throw new Error(`Network failures detected: ${networkFailures.join(", ")}`);
 
-  console.log(JSON.stringify({ qaBaseUrl: baseUrl, deploymentBasePath: deploymentBasePath || "/", routes: routeResults.length, mobile, desktop, staticSeo, loaderVerified: true, loaderDurations, analyticsConsentVerified: true, premiumVisualVerified: true, localSeoVerified: true, smoothScrollVerified: true, mobileManifestoVerified: true, manifestoScrollVerified: true, routeTransitionVerified: true, contactStatusVerified: true, accessGateVerified: true, crmServiceVerified: true, projectRoutesVerified: 2, browserErrors: 0, networkFailures: 0, screenshots: [resolve(artifacts, "loader-mobile.png"), resolve(artifacts, "loader-desktop.png"), resolve(artifacts, "home-mobile.png"), resolve(artifacts, "home-desktop.png")] }, null, 2));
+  console.log(JSON.stringify({ qaBaseUrl: baseUrl, deploymentBasePath: deploymentBasePath || "/", routes: routeResults.length, mobile, desktop, staticSeo, loaderVerified: true, loaderDurations, analyticsConsentVerified: true, premiumVisualVerified: true, localSeoVerified: true, smoothScrollVerified: true, mobileManifestoVerified: true, manifestoScrollVerified: true, routeTransitionVerified: true, contactStatusVerified: true, accessGateVerified: true, crmServiceVerified: true, projectRoutesVerified: 1 + portfolioChecks.length, browserErrors: 0, networkFailures: 0, screenshots: [resolve(artifacts, "loader-mobile.png"), resolve(artifacts, "loader-desktop.png"), resolve(artifacts, "home-mobile.png"), resolve(artifacts, "home-desktop.png")] }, null, 2));
 } finally {
   socket.close();
   browser.kill();
