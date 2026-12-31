@@ -11,7 +11,10 @@ const scrollIndicatorTrack = scrollIndicator?.querySelector(".scroll-indicator-t
 const scrollIndicatorThumb = scrollIndicator?.querySelector(".scroll-indicator-thumb");
 const prefersReducedMotion = isBrowserRuntime ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : true;
 const config = isBrowserRuntime ? (window.AM_SITE_CONFIG || {}) : (globalThis.AM_SITE_CONFIG || {});
-const currentYear = new Date().getFullYear();
+const currentYear = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric"
+}).format(new Date());
 const basePath = config.basePath && config.basePath !== "/" ? `/${String(config.basePath).replace(/^\/+|\/+$/g, "")}` : "";
 const contactEmail = config.contactEmail || company.contactEmail;
 const contactPhone = config.contactPhone || company.contactPhone;
