@@ -11,6 +11,7 @@ const scrollIndicatorTrack = scrollIndicator?.querySelector(".scroll-indicator-t
 const scrollIndicatorThumb = scrollIndicator?.querySelector(".scroll-indicator-thumb");
 const prefersReducedMotion = isBrowserRuntime ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : true;
 const config = isBrowserRuntime ? (window.AM_SITE_CONFIG || {}) : (globalThis.AM_SITE_CONFIG || {});
+const currentYear = new Date().getFullYear();
 const basePath = config.basePath && config.basePath !== "/" ? `/${String(config.basePath).replace(/^\/+|\/+$/g, "")}` : "";
 const contactEmail = config.contactEmail || company.contactEmail;
 const contactPhone = config.contactPhone || company.contactPhone;
@@ -125,7 +126,6 @@ function footerSocialLink(label, url, icon) {
 }
 
 function footer() {
-  const year = new Date().getFullYear();
   return `
     <footer class="site-footer">
       <div class="shell">
@@ -150,7 +150,7 @@ function footer() {
           </nav>
         </div>
         <div class="footer-bottom">
-          <span>© ${year} ${company.name}. All rights reserved.</span>
+          <span>© ${currentYear} ${company.name}. All rights reserved.</span>
           <div class="footer-bottom-actions">
             <span>Built for clarity, utility, and forward motion.</span>
             <button class="back-to-top" type="button" data-back-to-top aria-label="Scroll back to the top">
@@ -301,7 +301,7 @@ function interfaceVisual() {
   return `
     <div class="premium-stage" data-hero-art aria-label="A&M project interface composition">
       <div class="premium-stage-grid" aria-hidden="true"></div>
-      <div class="premium-stage-index" data-hero-layer data-depth="1"><span>Selected systems</span><span>01—03 / 2026</span></div>
+      <div class="premium-stage-index" data-hero-layer data-depth="1"><span>Selected systems</span><span>01—03 / ${currentYear}</span></div>
       <div class="premium-screen" data-hero-layer data-depth="2">
         <div class="premium-browser-bar"><span><i></i><i></i><i></i></span><b>Custom inventory / workflow illustration</b></div>
         <img
@@ -446,7 +446,7 @@ function homePage() {
     ${finalCta()}`;
 }
 
-function pageHero({ label, title, intro, code = "A&M / 2026", crumbs = [] }) {
+function pageHero({ label, title, intro, code = `A&M / ${currentYear}`, crumbs = [] }) {
   return `<section class="page-hero"><div class="shell">${crumbs.length ? breadcrumbs(crumbs) : ""}<div class="page-hero-grid reveal"><div>${eyebrow(label)}<h1>${title}</h1></div><div class="page-hero-side"><p>${intro}</p>${code ? `<span class="page-code">${code}</span>` : ""}</div></div></div></section>`;
 }
 
