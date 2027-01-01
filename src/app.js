@@ -19,6 +19,8 @@ const basePath = config.basePath && config.basePath !== "/" ? `/${String(config.
 const contactEmail = config.contactEmail || company.contactEmail;
 const contactPhone = config.contactPhone || company.contactPhone;
 const contactPhoneHref = String(contactPhone).replace(/[^+\d]/g, "");
+const supportPhone = company.supportPhone;
+const supportPhoneHref = supportPhone.replace(/[^+\d]/g, "");
 const whatsappPhone = String(contactPhone).replace(/\D/g, "");
 const analyticsId = /^G-[A-Z0-9]+$/.test(String(config.analyticsId || "")) ? String(config.analyticsId) : "";
 const analyticsConsentKey = "am-analytics-consent-v1";
@@ -137,7 +139,7 @@ function footer() {
             ${link("/", `<span class="brand-mark" aria-hidden="true">A&M</span><span class="brand-text">A&M Tech Solutions</span>`, "brand")}
             <p>${company.description}</p>
             <p class="footer-location">Independent creative technology studio based in ${company.city}, ${company.region}, India, serving businesses across the country.</p>
-            <p class="verified-note">Email: <a href="mailto:${contactEmail}">${contactEmail}</a><br />Phone: <a href="tel:${contactPhoneHref}">${contactPhone}</a> · <a href="https://wa.me/${whatsappPhone}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+            <p class="verified-note">Email: <a href="mailto:${contactEmail}">${contactEmail}</a><br />Phone: <a href="tel:${contactPhoneHref}">${contactPhone}</a> · <a href="https://wa.me/${whatsappPhone}" target="_blank" rel="noopener noreferrer">WhatsApp</a><br />Call Support: <a href="tel:${supportPhoneHref}">${supportPhone}</a></p>
             <div class="footer-socials" role="group" aria-label="Social links">
               ${footerSocialLink("A&M Tech Solutions Services on LinkedIn", company.linkedInServicesUrl,
                 '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 7.7A2.2 2.2 0 1 0 5.2 3.3a2.2 2.2 0 0 0 0 4.4ZM3.4 20.7H7V9.2H3.4v11.5ZM9.2 9.2h3.4v1.6h.1c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.5 4.5 5.8v6.1h-3.6v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.5H9.7V9.2h-.5Z" /></svg>')}
@@ -621,10 +623,10 @@ function contactPage() {
             <span class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg></span>
             <span class="contact-method-copy"><small>Email</small><strong>${contactEmail}</strong></span><span class="contact-method-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="contact-method" href="tel:${contactPhoneHref}" aria-label="Call A&M Tech Solutions at ${contactPhone}">
+          ${[["Call for enquiries", contactPhone, contactPhoneHref], ["Call Support", supportPhone, supportPhoneHref]].map(([label, phone, href]) => `<a class="contact-method" href="tel:${href}">
             <span class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 3.5 10 7.1 8.3 9.3c1.2 2.4 3.1 4.3 5.5 5.5l2.2-1.7 3.6 2.9-.6 3c-.2 1-1.1 1.7-2.1 1.6C9.7 19.8 4.1 14.2 3.3 7c-.1-1 .6-1.9 1.6-2.1l2.2-.4Z" /></svg></span>
-            <span class="contact-method-copy"><small>Call</small><strong>${contactPhone}</strong></span><span class="contact-method-arrow" aria-hidden="true">↗</span>
-          </a>
+            <span class="contact-method-copy"><small>${label}</small><strong>${phone}</strong></span><span class="contact-method-arrow" aria-hidden="true">↗</span>
+          </a>`).join("")}
           <a class="contact-method contact-method-whatsapp" href="https://wa.me/${whatsappPhone}" target="_blank" rel="noopener noreferrer" aria-label="Message A&M Tech Solutions on WhatsApp at ${contactPhone}">
             <span class="contact-method-icon"><svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.2 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A7.9 7.9 0 1 1 12 19.8Zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.4 7.4 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2 0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.5 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.2-.1-.4-.2-.6-.3Z" /></svg></span>
             <span class="contact-method-copy"><small>WhatsApp</small><strong>${contactPhone}</strong></span><span class="contact-method-arrow" aria-hidden="true">↗</span>

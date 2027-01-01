@@ -18,7 +18,8 @@ export const company = {
   region: "Jharkhand",
   country: "India",
   contactEmail: "hello.amtechsolutions@outlook.com",
-  contactPhone: "+91 70043 75813"
+  contactPhone: "+91 70043 75813",
+  supportPhone: "+91 80511 91568"
 };
 
 export const services = [

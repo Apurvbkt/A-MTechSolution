@@ -65,15 +65,20 @@ function structuredDataForRoute(route, title, description) {
     },
     image: `${siteUrl}/social-card.png${assetSuffix}`,
     email: "hello.amtechsolutions@outlook.com",
-    telephone: "+91 70043 75813",
-    contactPoint: {
+    telephone: company.contactPhone,
+    contactPoint: [{
       "@type": "ContactPoint",
       contactType: "project enquiries",
       email: "hello.amtechsolutions@outlook.com",
-      telephone: "+91 70043 75813",
+      telephone: company.contactPhone,
       availableLanguage: ["English", "Hindi"],
       areaServed: "India"
-    },
+    }, {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone: company.supportPhone,
+      areaServed: "India"
+    }],
     description: "A creative technology studio in Jamshedpur, Jharkhand building websites, web applications, business systems, and custom software.",
     areaServed: [
       { "@type": "City", name: "Jamshedpur" },
